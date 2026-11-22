@@ -543,3 +543,219 @@
         bottom: calc(var(--pdf-pull-room) - 18px);
     }
 }
+
+/* ============================================
+   SHRIMPLINES — WISHLIST
+   ============================================
+   Markup from _includes/wishlist.html, data from _data/*.yml (first
+   use: _data/holiday-wishlist.yml, rendered by _notes/holiday-wishlist.md).
+   Everything is scoped under .wishlist, so nothing here reaches the
+   rest of the site.
+
+   Reuses existing pieces rather than restyling them: the row title is
+   a normal .chapter-heading (Geist Pixel, typography.css) wrapping a
+   .text-link (the opt-in squiggle underline above), the price is
+   .meta, the description is plain body text. Only the three interest
+   colors are new, and they stay local to this block instead of
+   joining the :root tokens in main.css, since nothing else uses them.
+
+   The interest line is the left border of .wishlist-row, so it is the
+   exact height of the image + text row by construction. Entry dividers
+   are on the <li> around it, outside the row, so the line never runs
+   into a divider.
+
+   Responsiveness uses container queries, not viewport media queries:
+   the sidebar and content padding take a large fixed share of the
+   viewport, so the column this list lives in is much narrower than the
+   viewport suggests. The list reacts to the width it actually has. */
+
+.wishlist {
+    --wish-very: #e8a88c;
+    /* peach */
+    --wish-interested: #d6bd6b;
+    /* muted yellow */
+    --wish-casual: #7ea6a0;
+    /* dusty blue-green */
+    --wish-line: 3px;
+    --wish-image: 128px;
+    --wish-gap: 1.25rem;
+    --wish-faint: rgba(138, 151, 168, 0.3);
+    --wish-faint: color-mix(in srgb, var(--color-muted) 30%, transparent);
+    container-type: inline-size;
+    margin: 1.75rem 0;
+}
+
+.wishlist-key--very,
+.wishlist-item--very {
+    --wish-color: var(--wish-very);
+}
+
+.wishlist-key--interested,
+.wishlist-item--interested {
+    --wish-color: var(--wish-interested);
+}
+
+.wishlist-key--casual,
+.wishlist-item--casual {
+    --wish-color: var(--wish-casual);
+}
+
+/* --- Legend ---------------------------------------------------------
+   Small, muted, one line when it fits. Each key reuses the row's
+   line (same width, same color) so the legend is the line itself. */
+.wishlist-legend {
+    list-style: none;
+    margin: 0 0 1.75rem;
+    padding: 0;
+    display: flex;
+    flex-wrap: wrap;
+    gap: 0.25rem 1.25rem;
+    color: var(--color-muted);
+}
+
+.wishlist-key {
+    display: flex;
+    align-items: center;
+    gap: 0.5rem;
+}
+
+.wishlist-key::before {
+    content: "";
+    flex: none;
+    width: var(--wish-line);
+    height: 1em;
+    background-color: var(--wish-color);
+}
+
+/* --- List and rows --------------------------------------------------- */
+.wishlist-list {
+    list-style: none;
+    margin: 0;
+    padding: 0;
+}
+
+.wishlist-item {
+    padding: 1.25rem 0;
+}
+
+.wishlist-item:first-child {
+    padding-top: 0;
+}
+
+.wishlist-item:last-child {
+    padding-bottom: 0;
+}
+
+.wishlist-item+.wishlist-item {
+    border-top: 1px solid var(--wish-faint);
+}
+
+.wishlist-row {
+    display: grid;
+    grid-template-columns: var(--wish-image) minmax(0, 1fr);
+    align-items: center;
+    gap: var(--wish-gap);
+    padding-left: var(--wish-gap);
+    border-left: var(--wish-line) solid var(--wish-color);
+}
+
+/* --- Image ----------------------------------------------------------
+   A fixed square frame so every row has the same rhythm. Product
+   photos are contained, never cropped. With no image set, an empty
+   tinted square holds the space. */
+.wishlist-image {
+    display: block;
+    width: var(--wish-image);
+    aspect-ratio: 1;
+}
+
+.wishlist-image img,
+.wishlist-image-empty {
+    display: block;
+    width: 100%;
+    height: 100%;
+}
+
+.wishlist-image img {
+    object-fit: contain;
+    transition: opacity 0.15s ease;
+}
+
+a.wishlist-image:hover img {
+    opacity: 0.8;
+}
+
+.wishlist-image-empty {
+    background-color: var(--wish-faint);
+}
+
+/* --- Text -----------------------------------------------------------
+   Title (.chapter-heading, Geist Pixel) / price / description.
+   .text-link is inline, which draws its underline across the bounding
+   box of a wrapped title; inline-block keeps it one clean line under
+   the last line of text. */
+.wishlist-text {
+    position: relative;
+    min-width: 0;
+}
+
+.wishlist-title {
+    margin: 0 0 0.25rem;
+    overflow-wrap: anywhere;
+}
+
+.wishlist-title .text-link {
+    display: inline-block;
+}
+
+.wishlist-price {
+    margin: 0 0 0.6rem;
+    color: var(--color-muted);
+}
+
+.wishlist-desc {
+    margin: 0;
+}
+
+/* The line color carries the interest level, so screen readers get
+   it as text instead. Visually hidden, not display:none. */
+.wishlist-sr {
+    position: absolute;
+    width: 1px;
+    height: 1px;
+    margin: -1px;
+    padding: 0;
+    overflow: hidden;
+    clip: rect(0 0 0 0);
+    white-space: nowrap;
+    border: 0;
+}
+
+/* --- Narrow column --------------------------------------------------
+   Variables are overridden on .wishlist-item, not .wishlist: a
+   container query can only restyle descendants of the container, and
+   .wishlist is the container. */
+@container (max-width: 440px) {
+    .wishlist-item {
+        --wish-image: 84px;
+        --wish-gap: 0.9rem;
+    }
+
+    .wishlist-title {
+        font-size: 1.2rem;
+    }
+}
+
+/* Very narrow: image sits above the text instead of beside it. */
+@container (max-width: 300px) {
+    .wishlist-row {
+        grid-template-columns: minmax(0, 1fr);
+        align-items: start;
+    }
+}
+
+@media (prefers-reduced-motion: reduce) {
+    .wishlist-image img {
+        transition: none;
+    }
+}

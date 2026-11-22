@@ -61,12 +61,13 @@ which parent/child to highlight without any client-side fetch.
     project_css above. uses_matter is a separate flag so a project
     that doesn't need Matter.js never pulls it in. Matter.js loads
     first since a project's own script may depend on the global it
-    defines. Pinned version, loaded from jsDelivr since there's no
-    self-hosted copy in assets/js/ yet (unlike PDF.js) — flagged in
-    the task report as worth revisiting for consistency.
+    defines. Self-hosted at assets/js/vendor/matter.min.js (pinned
+    0.19.0, same build the jsDelivr copy served), following the same
+    locally-vendored-library convention as assets/js/pdfjs/ — no
+    runtime CDN dependency.
     {% endcomment %}
     {% if page.uses_matter %}
-    <script src="https://cdn.jsdelivr.net/npm/matter-js@0.19.0/build/matter.min.js"></script>
+    <script src="{{ '/assets/js/vendor/matter.min.js' | relative_url }}"></script>
     {% endif %}
     <script src="{{ '/assets/js/' | append: page.project_js | append: '.js' | relative_url }}"></script>
     {% endif %}
