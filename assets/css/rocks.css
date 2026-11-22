@@ -1,0 +1,291 @@
+/* ============================================
+   SHRIMPLINES — ROCKS: PHYSICS INTEGRATION TEST
+   ============================================
+   Scoped to .rocks-physics so this stays a per-project stylesheet
+   (see _projects/rocks.md: project_css: rocks) and never leaks into
+   the rest of the site. Uses the site's own color/typography tokens
+   from main.css / typography.css rather than inventing a new
+   palette — this should read as a Shrimplines page, not a generic
+   demo widget dropped onto one.
+*/
+
+/* Single source of truth for the five object colors: read by rocks.js
+   (getComputedStyle) for the actual Matter.js render.fillStyle values,
+   and used directly below for the palette icons and the spawn-preview
+   ghost — so the tray, the simulation, and the preview can never drift
+   out of sync with each other.
+
+   Deliberately on :root rather than .rocks-physics: the spawn-preview
+   ghost is position:fixed and appended to <body> (see rocks.js) so it
+   can roam freely over the whole viewport during a drag, which takes
+   it outside .rocks-physics' subtree — a custom property scoped there
+   would not be inherited by it, and the preview would render with no
+   fill at all. */
+:root {
+    --rocks-color-square: #c4573f;
+    --rocks-color-circle: var(--accent-shark, #306880);
+    --rocks-color-triangle: #5c7a4a;
+    --rocks-color-rect: #e0a938;
+    --rocks-color-pentagon: #7a5c80;
+}
+
+.rocks-physics {
+    margin-top: var(--page-y-space, 1rem);
+    border: 1px solid var(--color-border);
+    border-radius: 6px;
+    padding: 1.5rem;
+    background-color: color-mix(in srgb, var(--color-background) 92%, var(--text-main) 8%);
+}
+
+.rocks-physics-head {
+    margin-bottom: 1rem;
+}
+
+.rocks-physics-title {
+    font-family: var(--font-secondary);
+    font-size: var(--text-chapter-size);
+    font-weight: 400;
+    margin: 0 0 0.35rem;
+    color: var(--color-text);
+}
+
+.rocks-physics-sub {
+    font-family: var(--font-body);
+    font-size: var(--text-meta-size);
+    color: var(--color-muted);
+    margin: 0;
+}
+
+/* Palette + stage sit side by side; stage is the dominant element
+   (flex: 1), palette is a narrow fixed-width tray beside it. */
+.rocks-physics-body {
+    display: flex;
+    align-items: flex-start;
+    gap: 1rem;
+}
+
+/* The shape tray. Deliberately small and plain — a row of grab handles,
+   not a toolbar. Each item is a <button> for keyboard/AT reachability,
+   even though the primary interaction is pointer-drag. */
+.rocks-palette {
+    display: flex;
+    flex-direction: column;
+    gap: 0.6rem;
+    flex: 0 0 96px;
+    width: 96px;
+    padding: 0.6rem 0.4rem;
+    border: 1px solid var(--color-border);
+    border-radius: 4px;
+    background-color: var(--color-background);
+}
+
+.rocks-palette-item {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    height: 48px;
+    padding: 0;
+    border: 1px solid transparent;
+    border-radius: 4px;
+    background: none;
+    cursor: grab;
+    /* Prevents the browser's own touch scroll/zoom gestures from
+       competing with our pointer-based drag-to-spawn on touch
+       devices. */
+    touch-action: none;
+    transition: background-color 0.15s ease-in-out, border-color 0.15s ease-in-out;
+}
+
+.rocks-palette-item:hover {
+    background-color: color-mix(in srgb, var(--color-background) 85%, var(--text-main) 15%);
+    border-color: var(--color-border);
+}
+
+.rocks-palette-item:focus-visible {
+    outline: 2px solid var(--color-accent);
+    outline-offset: 1px;
+}
+
+/* Applied by rocks.js for the duration of a spawn-drag, so the tray
+   item it came from visibly "lifts" while its full-size ghost follows
+   the cursor. The shape stays in the tray (this never removes it) —
+   only its opacity drops. */
+.rocks-palette-item.is-picked {
+    opacity: 0.35;
+}
+
+/* Shared shape rendering: palette icons and the floating spawn-preview
+   both use these classes, so they are guaranteed to look identical.
+   Only width/height differ (palette = fixed small size via the
+   `--palette` modifier classes below; preview = sized in JS to match
+   the real Matter.js body it represents). */
+.rocks-shape {
+    display: block;
+}
+
+.rocks-shape--square {
+    background-color: var(--rocks-color-square);
+    border-radius: 4px;
+}
+
+.rocks-shape--circle {
+    background-color: var(--rocks-color-circle);
+    border-radius: 50%;
+}
+
+.rocks-shape--triangle {
+    background-color: var(--rocks-color-triangle);
+    clip-path: polygon(50% 0%, 100% 100%, 0% 100%);
+}
+
+.rocks-shape--rect {
+    background-color: var(--rocks-color-rect);
+    border-radius: 2px;
+}
+
+.rocks-shape--pentagon {
+    background-color: var(--rocks-color-pentagon);
+    clip-path: polygon(50% 0%, 100% 38%, 82% 100%, 18% 100%, 0% 38%);
+}
+
+/* Fixed tray-icon sizes. The spawn-preview ghost overrides width/height
+   inline (see rocks.js) to match the actual body being created. */
+.rocks-shape--palette-square,
+.rocks-shape--palette-circle,
+.rocks-shape--palette-pentagon {
+    width: 30px;
+    height: 30px;
+}
+
+.rocks-shape--palette-triangle {
+    width: 32px;
+    height: 28px;
+}
+
+.rocks-shape--palette-rect {
+    width: 44px;
+    height: 13px;
+}
+
+/* The translucent full-size ghost that follows the cursor during a
+   palette drag. Fixed-positioned so it can travel freely over both the
+   tray and the stage; never part of the Matter.js world. */
+.rocks-spawn-preview {
+    position: fixed;
+    top: 0;
+    left: 0;
+    pointer-events: none;
+    opacity: 0.5;
+    z-index: 1000;
+}
+
+/* The Matter.js Render module creates and owns a <canvas> inside this
+   element; the stage itself just defines the available box and clips
+   it with a border so the simulation reads as a contained viewport,
+   not a page takeover. Width is fluid; rocks.js reads clientWidth on
+   init and on resize to keep the canvas matched to it. */
+.rocks-physics-stage {
+    flex: 1 1 auto;
+    min-width: 0;
+    /* lets the flex item shrink below its content's natural width */
+    max-width: 720px;
+    border: 1px solid var(--color-border);
+    border-radius: 4px;
+    overflow: hidden;
+    line-height: 0;
+    /* collapses the inline-canvas gap under the box */
+    cursor: grab;
+}
+
+.rocks-physics-stage canvas {
+    display: block;
+    width: 100%;
+    height: auto;
+}
+
+.rocks-physics-stage:active {
+    cursor: grabbing;
+}
+
+.rocks-physics-controls {
+    display: flex;
+    align-items: center;
+    flex-wrap: wrap;
+    gap: 0.75rem;
+    margin-top: 1rem;
+}
+
+.rocks-btn {
+    font-family: var(--font-body);
+    font-size: var(--text-meta-size);
+    color: var(--color-text);
+    background-color: var(--color-background);
+    border: 1px solid var(--color-border);
+    border-radius: 4px;
+    padding: 0.4rem 0.9rem;
+    cursor: pointer;
+    transition: border-color 0.2s ease-in-out, color 0.2s ease-in-out;
+}
+
+.rocks-btn:hover {
+    border-color: var(--color-accent);
+    color: var(--color-accent);
+}
+
+.rocks-btn:active {
+    background-color: var(--color-highlight);
+}
+
+.rocks-btn[aria-pressed="true"] {
+    color: var(--color-accent);
+    border-color: var(--color-accent);
+}
+
+.rocks-range-control {
+    display: flex;
+    align-items: center;
+    gap: 0.5rem;
+    font-family: var(--font-body);
+    font-size: var(--text-meta-size);
+    color: var(--color-muted);
+}
+
+.rocks-range-control:first-of-type {
+    margin-left: auto;
+}
+
+.rocks-range-control input[type="range"] {
+    accent-color: var(--color-accent);
+}
+
+@media (max-width: 640px) {
+    .rocks-physics {
+        padding: 1rem;
+    }
+
+    .rocks-range-control {
+        width: 100%;
+    }
+
+    .rocks-range-control:first-of-type {
+        margin-left: 0;
+    }
+
+    /* Below the tray-beside-stage breakpoint, lay the tray out as a
+       horizontal strip above the stage instead of squeezing a
+       vertical sidebar into an unusably narrow column. */
+    .rocks-physics-body {
+        flex-direction: column;
+    }
+
+    .rocks-palette {
+        flex-direction: row;
+        width: 100%;
+        flex: 0 0 auto;
+        justify-content: space-between;
+    }
+
+    .rocks-palette-item {
+        flex: 1 1 0;
+    }
+}
