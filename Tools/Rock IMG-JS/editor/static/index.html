@@ -1,0 +1,85 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Rock Polygon Editor</title>
+<link rel="stylesheet" href="style.css">
+</head>
+<body>
+  <header class="toolbar">
+    <div class="toolbar-group">
+      <span class="brand">Rock Polygon Editor</span>
+      <select id="rock-select" aria-label="Select rock"></select>
+    </div>
+
+    <div class="toolbar-group">
+      <button id="btn-add-mode" class="toggle" title="Click an edge to insert a vertex there">Add Vertex</button>
+      <button id="btn-delete" title="Delete selected vertex (Delete/Backspace)">Delete Vertex</button>
+      <button id="btn-undo" title="Undo (Ctrl+Z)">Undo</button>
+      <button id="btn-redo" title="Redo (Ctrl+Shift+Z)">Redo</button>
+      <button id="btn-reset" title="Reset to automatically generated polygon">Reset</button>
+    </div>
+
+    <div class="toolbar-group">
+      <label class="checkbox-label">
+        <input type="checkbox" id="chk-hull" checked>
+        Show convex hull
+      </label>
+      <button id="btn-fit" title="Fit image to viewport">Fit to Viewport</button>
+    </div>
+
+    <div class="toolbar-group toolbar-group-right">
+      <span id="unsaved-indicator" class="unsaved-indicator" hidden>Unsaved changes</span>
+      <button id="btn-save" class="primary">Save</button>
+    </div>
+  </header>
+
+  <main class="workspace">
+    <div class="canvas-wrap">
+      <canvas id="canvas"></canvas>
+      <div id="canvas-empty-state" class="empty-state">Select a rock to begin.</div>
+    </div>
+
+    <aside class="sidebar">
+      <section class="panel">
+        <h2>Selection</h2>
+        <dl class="kv">
+          <dt>Vertex</dt><dd id="sel-index">&ndash;</dd>
+          <dt>x (normalized)</dt><dd id="sel-x">&ndash;</dd>
+          <dt>y (normalized)</dt><dd id="sel-y">&ndash;</dd>
+        </dl>
+      </section>
+
+      <section class="panel">
+        <h2>Polygon</h2>
+        <dl class="kv">
+          <dt>Vertices</dt><dd id="vertex-count">&ndash;</dd>
+          <dt>Self-intersecting</dt><dd id="self-intersect-flag">&ndash;</dd>
+          <dt>Manually edited</dt><dd id="manually-edited-flag">&ndash;</dd>
+        </dl>
+      </section>
+
+      <section class="panel" id="message-panel" hidden>
+        <h2>Message</h2>
+        <p id="message-text"></p>
+      </section>
+
+      <section class="panel">
+        <h2>Shortcuts</h2>
+        <dl class="kv kv-compact">
+          <dt>Delete / Backspace</dt><dd>Delete selected vertex</dd>
+          <dt>Ctrl+Z</dt><dd>Undo</dd>
+          <dt>Ctrl+Shift+Z</dt><dd>Redo</dd>
+          <dt>Scroll</dt><dd>Zoom</dd>
+          <dt>Space + drag</dt><dd>Pan</dd>
+          <dt>Escape</dt><dd>Deselect / cancel add mode</dd>
+        </dl>
+      </section>
+    </aside>
+  </main>
+
+  <script src="geometry.js"></script>
+  <script src="app.js"></script>
+</body>
+</html>

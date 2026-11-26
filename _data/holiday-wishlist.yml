@@ -1,0 +1,74 @@
+# Holiday wishlist items, in the order they appear on the page.
+# Rendered by _includes/wishlist.html, used from _notes/holiday-wishlist.md.
+
+- title: "Headphone Jack Adapter"
+  url: "https://www.amazon.com/gp/product/B0FS6ZBRFS/ref=sw_img_1?smid=A1K6WP8ORE9KR3&psc=1"
+  image: ""
+  price: "$7.26"
+  category: "electronics"
+  interest: interested
+  description: "A small, practical adapter for keeping wired audio in the picture."
+
+- title: "Sigmund Freud"
+  url: "https://www.amazon.com/gp/product/0142437441/ref=ox_sc_act_image_1?smid=ATVPDKIKX0DER&psc=1"
+  image: ""
+  price: "$16.99"
+  category: "books"
+  interest: very
+  description: "Some Freud for the bookshelf. I've been meaning to read more of his work."
+
+- title: "Vercel T-Shirt"
+  url: "https://vercel.store/products/t-shirt"
+  image: ""
+  price: "$40"
+  category: "clothing"
+  interest: very
+  description: "A bit of developer-world uniform, without looking like conference swag."
+
+- title: "Android Patch"
+  url: "https://shop.merch.google/product/android-sublimated-patch-gmssacbh109299?itemListName=Category"
+  image: ""
+  price: "$5.50"
+  category: "accessories"
+  interest: interested
+  description: "A small Android patch. Excellent little piece of niche technology ephemera."
+
+- title: "Nous Research Sweater"
+  url: "https://shop.nousresearch.com/products/black-sweater"
+  image: ""
+  price: "$90"
+  category: "clothing"
+  interest: very
+  description: "A black Nous Research sweater. Subtle enough to wear regularly, niche enough to be interesting."
+
+- title: "GitHub Bottle"
+  url: "https://thegithubshop.com/collections/lifestyle/products/invertocat-orb-bottle"
+  image: ""
+  price: "$47"
+  category: "accessories"
+  interest: interested
+  description: "A GitHub bottle with the Invertocat design. Functional open-source memorabilia."
+
+- title: "GitHub Sleep Mask"
+  url: "https://thegithubshop.com/collections/shop-all/products/dark-mode-sleep-mask"
+  image: ""
+  price: "$12"
+  category: "accessories"
+  interest: casual
+  description: "A dark-mode sleep mask. Slightly ridiculous, which is part of the appeal."
+
+- title: "Vintage Silk Kimono Fabric"
+  url: "https://www.etsy.com/listing/4543196564/10-pcs-vintage-silk-kimono-fabric-scraps?sr_prefetch=1&pf_from=shop_home&ref=shop_home_active_1&logging_key=c104f3da2d3addbadee351c479b9e1ffd3177cf%3A4543196564&variation0=6904885696"
+  image: ""
+  price: "$20"
+  category: "fabric"
+  interest: interested
+  description: "Vintage silk fabric scraps for future projects, experiments, or whatever they become."
+
+- title: "Sodium Alginate"
+  url: ""
+  image: ""
+  price: "$9.88"
+  category: "materials"
+  interest: very
+  description: "For experimenting with spherification and making little edible spheres. A respectable amount of kitchen chemistry."

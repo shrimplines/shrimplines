@@ -1,0 +1,68 @@
+{%- comment -%}
+Renders a wishlist from a data file in _data/.
+
+    {% include wishlist.html data="holiday-wishlist" %}
+
+data required. File name under _data/ without the extension
+      (_data/holiday-wishlist.yml -> data="holiday-wishlist"). A second
+      wishlist is just another data file and another include.
+
+Item fields and what they do are documented at the top of the data
+file. Styles live in the WISHLIST block of assets/css/components.css.
+
+Output is deliberately unindented and blank-line free, same as
+img.html, so Markdown treats it as one raw HTML block.
+{%- endcomment -%}
+{%- assign wishlist_items = site.data[include.data] -%}
+<section class="wishlist">
+<ul class="wishlist-legend meta" aria-label="What the colored lines mean">
+<li class="wishlist-key wishlist-key--very">very interested</li>
+<li class="wishlist-key wishlist-key--interested">interested</li>
+<li class="wishlist-key wishlist-key--casual">casual interest</li>
+</ul>
+<ul class="wishlist-list">
+{%- for item in wishlist_items -%}
+{%- assign level = item.interest | default: "casual" -%}
+{%- case level -%}
+{%- when "very" -%}{%- assign level_label = "Very interested" -%}
+{%- when "interested" -%}{%- assign level_label = "Interested" -%}
+{%- else -%}{%- assign level = "casual" -%}{%- assign level_label = "Casual interest" -%}
+{%- endcase %}
+<li class="wishlist-item wishlist-item--{{ level }}"{% if item.category != blank %} data-category="{{ item.category | escape }}"{% endif %}>
+<div class="wishlist-row">
+{%- if item.url != blank %}
+<a class="wishlist-image" href="{{ item.url }}" target="_blank" rel="noopener noreferrer" tabindex="-1" aria-hidden="true">
+{%- else %}
+<div class="wishlist-image">
+{%- endif %}
+{%- if item.image != blank %}
+<img src="{{ item.image | relative_url }}" alt="" loading="lazy">
+{%- else %}
+<span class="wishlist-image-empty"></span>
+{%- endif %}
+{%- if item.url != blank %}
+</a>
+{%- else %}
+</div>
+{%- endif %}
+<div class="wishlist-text">
+<span class="wishlist-sr">{{ level_label }}.</span>
+<h2 class="chapter-heading wishlist-title">
+{%- if item.url != blank -%}
+<a class="text-link" href="{{ item.url }}" target="_blank" rel="noopener noreferrer">{{ item.title | escape }}</a>
+{%- else -%}
+{{ item.title | escape }}
+{%- endif -%}
+</h2>
+{%- if item.price != blank %}
+<p class="wishlist-price meta">{{ item.price | escape }}</p>
+{%- endif %}
+{%- if item.description != blank %}
+<p class="wishlist-desc">{{ item.description | escape }}</p>
+{%- endif %}
+</div>
+</div>
+</li>
+{%- endfor %}
+</ul>
+</section>

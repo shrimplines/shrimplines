@@ -1,0 +1,14 @@
+{
+  "alpha_threshold": 20,
+  "morph_kernel_size": 3,
+  "min_component_area_ratio": 0.01,
+  "target_vertices_min": 10,
+  "target_vertices_max": 25,
+  "epsilon_search_min_ratio": 0.0002,
+  "epsilon_search_max_ratio": 0.05,
+  "epsilon_search_iterations": 25,
+  "compute_convex_hull": true,
+  "hull_simplify_epsilon_ratio": 0.0,
+  "min_normalized_area": 1e-06,
+  "overwrite_outputs": true
+}
